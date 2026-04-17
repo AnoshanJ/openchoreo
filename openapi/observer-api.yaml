@@ -939,6 +939,9 @@ components:
           default: desc
         searchScope:
           $ref: "#/components/schemas/ComponentSearchScope"
+        includeAttributes:
+          type: boolean
+          description: When true, includes span attributes and resourceAttributes in the response. Only applies to the spans query endpoint.
       required: [startTime, endTime, searchScope]
 
     # Response schemas for traces
@@ -1028,6 +1031,14 @@ components:
                   - error
                   - unset
                 description: The execution status of the span. One of "ok", "error", or "unset".
+              attributes:
+                type: object
+                additionalProperties: true
+                description: Span attributes. Only present when includeAttributes is true in the request.
+              resourceAttributes:
+                type: object
+                additionalProperties: true
+                description: Resource attributes. Only present when includeAttributes is true in the request.
         total:
           type: integer
           description: The total number of matching spans, capped at 1000

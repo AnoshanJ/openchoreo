@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/anoshan/Desktop/Enterprise/openchoreo -name oapi-codegen* -o -name codegen*.yaml)"
+    ]
+  }
+}

@@ -834,6 +834,9 @@ type TraceSpanDetailsResponseStatus string
 type TraceSpansQueryResponse struct {
 	// Spans The list of spans
 	Spans *[]struct {
+		// Attributes Span attributes. Only present when includeAttributes is true in the request.
+		Attributes *map[string]interface{} `json:"attributes,omitempty"`
+
 		// DurationNs The duration of the span in nanoseconds
 		DurationNs *int64 `json:"durationNs,omitempty"`
 
@@ -842,6 +845,9 @@ type TraceSpansQueryResponse struct {
 
 		// ParentSpanId The parent span ID
 		ParentSpanId *string `json:"parentSpanId,omitempty"`
+
+		// ResourceAttributes Resource attributes. Only present when includeAttributes is true in the request.
+		ResourceAttributes *map[string]interface{} `json:"resourceAttributes,omitempty"`
 
 		// SpanId The span ID
 		SpanId *string `json:"spanId,omitempty"`
@@ -873,6 +879,9 @@ type TraceSpansQueryResponseSpansStatus string
 type TracesQueryRequest struct {
 	// EndTime The end time of the query
 	EndTime time.Time `json:"endTime"`
+
+	// IncludeAttributes When true, includes span attributes and resourceAttributes in the response. Only applies to the spans query endpoint.
+	IncludeAttributes *bool `json:"includeAttributes,omitempty"`
 
 	// Limit The maximum number of items to return
 	Limit       *int                 `json:"limit,omitempty"`

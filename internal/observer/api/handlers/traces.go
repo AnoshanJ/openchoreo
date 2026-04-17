@@ -141,6 +141,7 @@ func (h *Handler) QuerySpansForTrace(w http.ResponseWriter, r *http.Request) {
 			Component:   derefString(genReq.SearchScope.Component),
 			Environment: derefString(genReq.SearchScope.Environment),
 		},
+		IncludeAttributes: genReq.IncludeAttributes != nil && *genReq.IncludeAttributes,
 	}
 
 	// 2. VALIDATE REQUEST
@@ -205,7 +206,7 @@ func (h *Handler) QuerySpansForTrace(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// 5. CONVERT TO GENERATED TYPE AND RETURN
-	genResp := convertSpansResponseToGen(result)
+	genResp := convertSpansResponseToGen(result, req.IncludeAttributes)
 	h.writeJSON(w, http.StatusOK, genResp)
 }
 
@@ -335,7 +336,7 @@ func convertTracesResponseToGen(resp *types.TracesQueryResponse) *gen.TracesQuer
 }
 
 // convertSpansResponseToGen converts internal response to generated type
-func convertSpansResponseToGen(resp *types.SpansQueryResponse) *gen.TraceSpansQueryResponse {
+func convertSpansResponseToGen(resp *types.SpansQueryResponse, includeAttributes bool) *gen.TraceSpansQueryResponse {
 	if resp == nil {
 		return nil
 	}
@@ -358,6 +359,14 @@ func convertSpansResponseToGen(resp *types.SpansQueryResponse) *gen.TraceSpansQu
 		}
 		if span.ParentSpanID != "" {
 			spanData[i]["parentSpanId"] = span.ParentSpanID
+		}
+		if includeAttributes {
+			if len(span.Attributes) > 0 {
+				spanData[i]["attributes"] = span.Attributes
+			}
+			if len(span.ResourceAttributes) > 0 {
+				spanData[i]["resourceAttributes"] = span.ResourceAttributes
+			}
 		}
 	}
 

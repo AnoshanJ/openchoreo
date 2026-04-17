@@ -7,11 +7,12 @@ import "time"
 
 // TracesQueryRequest represents the internal request for querying traces
 type TracesQueryRequest struct {
-	StartTime   time.Time
-	EndTime     time.Time
-	Limit       int
-	SortOrder   string
-	SearchScope ComponentSearchScope
+	StartTime         time.Time
+	EndTime           time.Time
+	Limit             int
+	SortOrder         string
+	SearchScope       ComponentSearchScope
+	IncludeAttributes bool
 }
 
 // TracesQueryResponse represents the internal response for trace queries
